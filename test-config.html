@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Config Test</title>
+</head>
+
+<body>
+    <h1>Configuration Test</h1>
+    <div id="status">Loading...</div>
+
+    <script src="config.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const statusDiv = document.getElementById('status');
+
+            if (typeof CONFIG === 'undefined') {
+                statusDiv.innerHTML = '<p style="color: red;">❌ CONFIG failed to load</p>';
+                console.error('CONFIG is undefined');
+            } else {
+                statusDiv.innerHTML = `
+                    <p style="color: green;">✅ CONFIG loaded successfully!</p>
+                    <p><strong>Backend URL:</strong> ${CONFIG.BACKEND_URL}</p>
+                    <p><strong>API Endpoint:</strong> ${CONFIG.API_ENDPOINT}</p>
+                `;
+                console.log('CONFIG loaded:', CONFIG);
+            }
+        });
+    </script>
+</body>
+
+</html>

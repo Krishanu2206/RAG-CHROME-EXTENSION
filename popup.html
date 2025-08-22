@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website RAG Chat Extension</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Website RAG Chat Extension</h1>
+            <div class="current-url" id="currentUrl">
+                <span class="url-label">Current URL:</span>
+                <span class="url-text" id="urlText">Loading...</span>
+            </div>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <div class="message system">
+                    <div class="message-content">
+                        Welcome! I can help you understand this website. Ask multiple questions about the content,
+                        navigation, or any other questions you have.
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea id="chatInput"
+                        placeholder="Ask your questions here... (one per line or separated by commas)" maxlength="1000"
+                        rows="3"></textarea>
+                    <div class="input-buttons">
+                        <button id="micButton" class="mic-button" title="Voice Input">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </button>
+                        <button id="sendButton" class="send-button">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-help">
+                    <small>Enter multiple questions separated by new lines or commas, or use voice input</small>
+                </div>
+                <div class="voice-status" id="voiceStatus" style="display: none;">
+                    <div class="recording-indicator">
+                        <div class="pulse-dot"></div>
+                        <span>Recording... Click to stop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="status" id="status">Ready</div>
+            <button id="clearChat" class="clear-button">Clear Chat</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

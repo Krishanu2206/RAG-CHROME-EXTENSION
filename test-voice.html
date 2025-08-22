@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Input Test - RAG Chat Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .content {
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .highlight {
+            background: #d1ecf1;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #17a2b8;
+        }
+
+        .api-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .step {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #ffc107;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>🎤 Voice Input Test Page</h1>
+        <p>Test the voice input functionality of your RAG Chat Extension</p>
+    </div>
+
+    <div class="content">
+        <h2>Voice Input Features</h2>
+        <p>Your extension now includes voice input capabilities:</p>
+        <ul>
+            <li>🎙️ <strong>Microphone Button</strong> - Click to start/stop recording</li>
+            <li>⏱️ <strong>Auto-stop</strong> - Recording stops automatically after 30 seconds</li>
+            <li>🔄 <strong>Audio Processing</strong> - Sends audio to your backend API</li>
+            <li>📡 <strong>Status Polling</strong> - Checks processing status every 5 seconds</li>
+            <li>🔊 <strong>Audio Playback</strong> - Automatically plays response audio files</li>
+        </ul>
+
+        <div class="highlight">
+            <h3>How Voice Input Works</h3>
+            <ol>
+                <li><strong>Click the microphone button</strong> to start recording</li>
+                <li><strong>Speak your question</strong> clearly into your microphone</li>
+                <li><strong>Click again to stop</strong> or wait for auto-stop</li>
+                <li><strong>Audio is processed</strong> by your backend API</li>
+                <li><strong>Response audio</strong> is automatically played back</li>
+            </ol>
+        </div>
+
+        <h2>API Integration</h2>
+        <p>The voice input integrates with these endpoints:</p>
+
+        <div class="api-example">
+            <strong>1. Audio Processing:</strong><br>
+            POST https://hack4bengal-demo.onrender.com/process-audio<br>
+            <em>Uploads audio file and returns request_id</em>
+        </div>
+
+        <div class="api-example">
+            <strong>2. Status Check:</strong><br>
+            GET https://hack4bengal-demo.onrender.com/status/{request_id}<br>
+            <em>Polls every 5 seconds for processing status</em>
+        </div>
+
+        <div class="api-example">
+            <strong>3. Audio Download:</strong><br>
+            GET https://hack4bengal-demo.onrender.com/audio/{filename}<br>
+            <em>Downloads and plays response audio files</em>
+        </div>
+
+        <div class="step">
+            <h3>Testing Steps</h3>
+            <p>To test the voice input:</p>
+            <ol>
+                <li>Install the extension in Chrome</li>
+                <li>Navigate to any website</li>
+                <li>Click the extension icon</li>
+                <li>Click the microphone button (🎤)</li>
+                <li>Allow microphone access when prompted</li>
+                <li>Speak your question clearly</li>
+                <li>Click the microphone again to stop</li>
+                <li>Wait for audio processing and response</li>
+            </ol>
+        </div>
+
+        <div class="highlight">
+            <h3>Audio Processing Flow</h3>
+            <p>The complete flow works as follows:</p>
+            <ol>
+                <li><strong>Recording:</strong> User speaks into microphone</li>
+                <li><strong>Upload:</strong> Audio sent to /process-audio endpoint</li>
+                <li><strong>Processing:</strong> Backend processes audio and returns request_id</li>
+                <li><strong>Polling:</strong> Extension checks status every 5 seconds</li>
+                <li><strong>Completion:</strong> When status = "completed", gets audio_files array</li>
+                <li><strong>Download:</strong> Downloads each audio file from /audio/{filename}</li>
+                <li><strong>Playback:</strong> Plays audio files sequentially with 500ms delay</li>
+            </ol>
+        </div>
+
+        <div class="step">
+            <h3>Expected Response Format</h3>
+            <p>Your backend should return:</p>
+            <div class="api-example">
+                {<br>
+                &nbsp;&nbsp;"status": "completed",<br>
+                &nbsp;&nbsp;"audio_files": [<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;"responses/tts_c8069904-858e-4065-8c79-436fa56649cb_001.wav",<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;"responses/tts_c8069904-858e-4065-8c79-436fa56649cb_002.wav"<br>
+                &nbsp;&nbsp;]<br>
+                }
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h3>Tips for Best Results</h3>
+            <ul>
+                <li>🔇 <strong>Quiet Environment:</strong> Minimize background noise</li>
+                <li>🎯 <strong>Clear Speech:</strong> Speak slowly and clearly</li>
+                <li>📏 <strong>Optimal Distance:</strong> Keep microphone 6-12 inches from mouth</li>
+                <li>⏱️ <strong>Recording Duration:</strong> Keep recordings under 30 seconds</li>
+                <li>🔊 <strong>Volume Check:</strong> Ensure your speakers/headphones are on</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; color: #666;">
+        <p>Voice Input Test Page - RAG Chat Extension</p>
+    </footer>
+</body>
+
+</html>

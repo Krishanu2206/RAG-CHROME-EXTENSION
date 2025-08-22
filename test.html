@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Website for RAG Chat Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .content {
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .api-example {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>Test Website for RAG Chat Extension</h1>
+        <p>This is a sample website to test the Website RAG Chat Extension functionality.</p>
+    </div>
+
+    <div class="content">
+        <h2>About This Website</h2>
+        <p>This is a test website designed to help you test the RAG Chat Extension. The extension should be able to:</p>
+        <ul>
+            <li>Detect this page's URL automatically</li>
+            <li>Extract content from this page</li>
+            <li>Allow you to ask multiple questions about this content</li>
+            <li>Send both the URL and your questions to your RAG backend</li>
+        </ul>
+
+        <div class="highlight">
+            <h3>Sample Questions to Test</h3>
+            <p>Try asking these questions in the extension:</p>
+            <ul>
+                <li>"What is this website about?"</li>
+                <li>"What are the main features mentioned?"</li>
+                <li>"How many bullet points are there?"</li>
+                <li>"What is the purpose of this test page?"</li>
+            </ul>
+            <p><strong>Tip:</strong> You can ask multiple questions at once by separating them with new lines or commas!
+            </p>
+        </div>
+
+        <h2>API Format</h2>
+        <p>The extension now uses a new API format that supports multiple questions:</p>
+
+        <div class="api-example">
+            <strong>Input (sent to backend):</strong><br>
+            {<br>
+            &nbsp;&nbsp;"documents": "https://example.com",<br>
+            &nbsp;&nbsp;"questions": [<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;"What is the grace period?",<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;"Does it cover maternity expenses?"<br>
+            &nbsp;&nbsp;]<br>
+            }
+        </div>
+
+        <div class="api-example">
+            <strong>Expected Output (from backend):</strong><br>
+            {<br>
+            &nbsp;&nbsp;"answers": [<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;"The grace period is 30 days from the due date.",<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;"Yes, maternity expenses are covered under the policy."<br>
+            &nbsp;&nbsp;]<br>
+            }
+        </div>
+
+        <h2>Technical Details</h2>
+        <p>This page contains various HTML elements that the extension can analyze:</p>
+        <ul>
+            <li>Multiple heading levels (H1, H2, H3)</li>
+            <li>Paragraphs with meaningful content</li>
+            <li>Lists and bullet points</li>
+            <li>Meta information in the head section</li>
+        </ul>
+
+        <h2>Extension Features</h2>
+        <p>The Website RAG Chat Extension includes:</p>
+        <ul>
+            <li>Automatic URL detection</li>
+            <li>Multiple questions support with textarea input</li>
+            <li>Modern chat interface with typing indicators</li>
+            <li>Chat history persistence</li>
+            <li>Structured Q&A display format</li>
+            <li>Error handling and status updates</li>
+        </ul>
+
+        <div class="highlight">
+            <h3>How to Use Multiple Questions</h3>
+            <p>In the extension, you can:</p>
+            <ol>
+                <li>Type a single question and press Enter</li>
+                <li>Type multiple questions separated by new lines</li>
+                <li>Type multiple questions separated by commas</li>
+                <li>Mix both formats for flexibility</li>
+            </ol>
+            <p><strong>Example input:</strong></p>
+            <div class="api-example">
+                What is this website about?<br>
+                How do I contact support?<br>
+                What are the main features?
+            </div>
+        </div>
+
+        <div class="highlight">
+            <h3>Next Steps</h3>
+            <p>To use this extension:</p>
+            <ol>
+                <li>Update the backend URL in <code>config.js</code></li>
+                <li>Install the extension in Chrome</li>
+                <li>Navigate to this page</li>
+                <li>Click the extension icon and start asking questions!</li>
+            </ol>
+        </div>
+    </div>
+
+    <footer style="text-align: center; margin-top: 40px; color: #666;">
+        <p>Test Website for RAG Chat Extension - Created for testing purposes</p>
+    </footer>
+</body>
+
+</html>
